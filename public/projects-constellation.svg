@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" fill="none">
+  <defs>
+    <linearGradient id="cBg" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="50%" stop-color="#111114" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <linearGradient id="cLine" x1="160" y1="130" x2="1040" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="35%" stop-color="#2dd4bf" />
+      <stop offset="68%" stop-color="#e4e4e7" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="260" rx="16" fill="url(#cBg)" />
+  <rect x="1" y="1" width="1198" height="258" rx="15" stroke="#27272a" stroke-width="1.5" />
+
+  <path
+    d="M170 130 C 290 65, 360 185, 455 130 C 550 75, 650 75, 745 130 C 840 185, 920 75, 1030 130"
+    stroke="url(#cLine)"
+    stroke-width="1.5"
+    stroke-dasharray="5 5"
+    stroke-opacity="0.55"
+  />
+  <path
+    d="M170 130 Q 600 230 1030 130"
+    stroke="#ffffff"
+    stroke-width="1"
+    stroke-dasharray="4 6"
+    stroke-opacity="0.14"
+  />
+
+  <g transform="translate(170 120)">
+    <ellipse rx="52" ry="18" transform="rotate(-20)" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.3" />
+    <circle r="28" fill="#111114" stroke="#38bdf8" stroke-width="1.8" />
+    <circle r="14" fill="#2563eb" fill-opacity="0.35" />
+    <circle cx="44" cy="-16" r="3" fill="#38bdf8" />
+    <text y="66" text-anchor="middle" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13">
+      DIGITAL INDIA PROJECT
+    </text>
+    <text y="84" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+      digitalindiaproject.com
+    </text>
+  </g>
+
+  <g transform="translate(455 120)">
+    <ellipse rx="50" ry="17" transform="rotate(18)" stroke="#2dd4bf" stroke-opacity="0.6" stroke-width="1.3" />
+    <circle r="26" fill="#111114" stroke="#2dd4bf" stroke-width="1.8" />
+    <rect x="-11" y="-11" width="22" height="22" rx="4" stroke="#5eead4" stroke-opacity="0.65" stroke-width="1.3" />
+    <circle cx="-40" cy="14" r="3" fill="#2dd4bf" />
+    <text y="66" text-anchor="middle" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13">
+      KATHAL OS
+    </text>
+    <text y="84" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+      Infrastructure OS
+    </text>
+  </g>
+
+  <g transform="translate(745 120)">
+    <ellipse rx="50" ry="17" transform="rotate(-18)" stroke="#e4e4e7" stroke-opacity="0.55" stroke-width="1.3" />
+    <circle r="26" fill="#111114" stroke="#e4e4e7" stroke-width="1.8" />
+    <polygon points="0,-13 13,0 0,13 -13,0" stroke="#f59e0b" stroke-width="1.4" fill="#f59e0b" fill-opacity="0.18" />
+    <circle cx="42" cy="14" r="3" fill="#f59e0b" />
+    <text y="66" text-anchor="middle" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13">
+      BAKE WEB
+    </text>
+    <text y="84" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+      bakeweb.in
+    </text>
+  </g>
+
+  <g transform="translate(1030 120)">
+    <ellipse rx="52" ry="18" transform="rotate(20)" stroke="#a78bfa" stroke-opacity="0.6" stroke-width="1.3" />
+    <circle r="28" fill="#111114" stroke="#a78bfa" stroke-width="1.8" />
+    <circle r="13" stroke="#6366f1" stroke-width="1.4" fill="#6366f1" fill-opacity="0.25" />
+    <circle cx="-44" cy="-16" r="3" fill="#a78bfa" />
+    <text y="66" text-anchor="middle" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13">
+      WENDORO
+    </text>
+    <text y="84" text-anchor="middle" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">
+      wendoro.in
+    </text>
+  </g>
+</svg>

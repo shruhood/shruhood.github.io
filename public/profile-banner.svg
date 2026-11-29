@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="50%" stop-color="#111114" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f4f4f5" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg)" />
+  <rect width="1200" height="320" rx="18" fill="url(#glow)" />
+  <rect x="1" y="1" width="1198" height="318" rx="17" stroke="#27272a" stroke-width="1.5" />
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="80" x2="1200" y2="80" />
+    <line x1="0" y1="160" x2="1200" y2="160" />
+    <line x1="0" y1="240" x2="1200" y2="240" />
+    <line x1="240" y1="0" x2="240" y2="320" />
+    <line x1="480" y1="0" x2="480" y2="320" />
+    <line x1="720" y1="0" x2="720" y2="320" />
+    <line x1="960" y1="0" x2="960" y2="320" />
+  </g>
+
+  <!-- Minimalist Orbital Artifact -->
+  <g transform="translate(930 160)">
+    <circle r="110" stroke="#ffffff" stroke-opacity="0.12" stroke-dasharray="5 7" stroke-width="1.2">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite" />
+    </circle>
+    <ellipse rx="145" ry="44" transform="rotate(-22)" stroke="url(#accent)" stroke-width="1.6" stroke-opacity="0.8" />
+    <ellipse rx="122" ry="34" transform="rotate(28)" stroke="#71717a" stroke-width="1.2" stroke-opacity="0.55" />
+    <circle r="54" fill="#111114" stroke="#f4f4f5" stroke-width="1.6" />
+    <circle r="36" fill="#18181b" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1" />
+    <circle cx="132" cy="-54" r="4.5" fill="#38bdf8" />
+    <circle cx="-112" cy="48" r="3.5" fill="#f4f4f5" />
+  </g>
+
+  <!-- Typography -->
+  <text x="72" y="102" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" letter-spacing="2">
+    Technology entrepreneur · Digital innovator · Developer · Founder
+  </text>
+  <text x="70" y="168" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="62" letter-spacing="-1">
+    SHRUHOOD
+  </text>
+  <text x="72" y="212" fill="#d4d4d8" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="22">
+    Building Digital Worlds. Engineering the Future.
+  </text>
+  <text x="72" y="256" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13">
+    Digital India Project  ·  Kathal OS  ·  Bake Web  ·  Wendoro
+  </text>
+</svg>
