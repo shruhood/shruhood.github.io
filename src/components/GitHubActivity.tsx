@@ -60,11 +60,18 @@ export function GitHubActivity({ github }: GitHubActivityProps) {
 
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs text-zinc-500">
+              Auto-sync ·{' '}
               {github.source === 'live'
-                ? 'Live public API'
+                ? 'Live API'
                 : github.source === 'cached'
-                ? 'Cached public data'
-                : 'Verified snapshot'}
+                ? 'Cached'
+                : 'Snapshot'}
+              {github.lastUpdated
+                ? ` · ${new Date(github.lastUpdated).toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}`
+                : ''}
             </span>
             <button
               type="button"

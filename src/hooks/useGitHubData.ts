@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   EDITABLE_TECH_FALLBACK,
   FALLBACK_GITHUB_USER,
@@ -36,8 +36,10 @@ export interface GitHubDataState {
   refresh: () => void;
 }
 
-const CACHE_KEY = 'shruhood_github_universe_cache_v1';
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_KEY = 'shruhood_github_universe_cache_v2';
+const CACHE_TTL_MS = 2 * 60 * 1000;
+const AUTO_POLL_INTERVAL_MS = 3 * 60 * 1000;
+const MIN_FOCUS_REVALIDATE_MS = 60 * 1000;
 
 interface CachedPayload {
   timestamp: number;
@@ -108,12 +110,12 @@ function buildTechStackFromRepos(repos: GitHubRepoSummary[]): TechStackEntry[] {
       accentColor: LANGUAGE_COLORS[name] ?? '#38bdf8',
     }));
 
-  // Derive verified ecosystem tags from actual public repository descriptions & topics
-  const allText = repos
-    .map((r) => `${r.description ?? ''} ${(r.topics ?? []).join(' ')}`.toLowerCase())
-    .join(' ');
-
-  const ecosystems: Array<{ label: string; keyword: RegExp; category: 'Ecosystem' | 'Platform'; color: string }> = [
+  const ecosystems: Array<{
+    label: string;
+    keyword: RegExp;
+    category: 'Ecosystem' | 'Platform';
+    color: string;
+  }> = [
     { label: 'Docker & Self-Hosting', keyword: /\bdocker\b|\bhosting\b/, category: 'Platform', color: '#2dd4bf' },
     { label: 'React & Electron', keyword: /\breact\b|\belectron\b/, category: 'Ecosystem', color: '#60a5fa' },
     { label: 'Android ADB & Telemetry', keyword: /\bandroid\b|\badb\b/, category: 'Ecosystem', color: '#a78bfa' },
@@ -163,7 +165,202 @@ export function useGitHubData(): GitHubDataState {
   const [error, setError] = useState<string | null>(null);
   const [source, setSource] = useState<'live' | 'cached' | 'snapshot'>('snapshot');
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
-  const [refreshTick, setRefreshTick] = useState(0);
+  const lastFetchedMsRef = useRef<number>(0);
+
+  const fetchLive = useCallback(async (forceFresh = false) => {
+    setError(null);
+    setRateLimited(false);
+
+    if (!forceFresh) {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as CachedPayload;
+          if (Date.now() - parsed.timestamp < CACHE_TTL_MS && parsed.user) {
+            setUser(parsed.user);
+            setUserRepos(parsed.userRepos);
+            setOrgStats(parsed.orgStats);
+            setEvents(parsed.events);
+            setSource('cached');
+            setLastUpdated(new Date(parsed.timestamp).toISOString());
+            lastFetchedMsRef.current = parsed.timestamp;
+            setLoading(false);
+            return;
+          }
+        }
+      } catch {
+        // ignore corrupted cache
+      }
+    }
+
+    setLoading((prev) => prev || forceFresh);
+
+    try {
+      const headers: HeadersInit = {
+        Accept: 'application/vnd.github+json',
+      };
+
+      const [userRes, reposRes, eventsRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, { headers }),
+        fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`, { headers }),
+        fetch(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=15`, { headers }),
+      ]);
+
+      if (userRes.status === 403 || userRes.status === 429) {
+        throw new Error('RATE_LIMIT');
+      }
+      if (!userRes.ok) {
+        throw new Error(`HTTP_${userRes.status}`);
+      }
+
+      const userData = await userRes.json();
+      const reposData = reposRes.ok ? await reposRes.json() : [];
+      const eventsData = eventsRes.ok ? await eventsRes.json() : [];
+
+      const mappedUser: GitHubUserProfile = {
+        login: userData.login,
+        name: userData.name,
+        bio: userData.bio,
+        blog: userData.blog,
+        location: userData.location,
+        company: userData.company,
+        public_repos: userData.public_repos ?? 0,
+        followers: userData.followers ?? 0,
+        following: userData.following ?? 0,
+        avatar_url: userData.avatar_url,
+        html_url: userData.html_url,
+        created_at: userData.created_at,
+      };
+
+      const mappedRepos: GitHubRepoSummary[] = Array.isArray(reposData)
+        ? reposData.map((r: any) => ({
+            id: r.id,
+            name: r.name,
+            full_name: r.full_name,
+            description: r.description,
+            html_url: r.html_url,
+            homepage: r.homepage || null,
+            language: r.language,
+            stargazers_count: r.stargazers_count ?? 0,
+            forks_count: r.forks_count ?? 0,
+            updated_at: r.updated_at,
+            topics: Array.isArray(r.topics) ? r.topics : [],
+            fork: Boolean(r.fork),
+            ownerLogin: r.owner?.login ?? GITHUB_USERNAME,
+          }))
+        : FALLBACK_USER_REPOS;
+
+      const mappedEvents: GitHubPublicEvent[] = Array.isArray(eventsData)
+        ? eventsData.slice(0, 8).map((ev: any) => ({
+            id: String(ev.id),
+            type: ev.type,
+            repoName: ev.repo?.name ?? 'github/repository',
+            createdAt: ev.created_at,
+            actionLabel: formatEventAction(ev.type),
+          }))
+        : [];
+
+      const nextOrgStats: Record<string, OrgLiveStats> = buildFallbackOrgStats();
+
+      await Promise.all(
+        UNIVERSE_PROJECTS.map(async (proj) => {
+          try {
+            const [orgRes, orgReposRes] = await Promise.all([
+              fetch(`https://api.github.com/users/${proj.orgLogin}`, { headers }),
+              fetch(`https://api.github.com/users/${proj.orgLogin}/repos?per_page=30&sort=updated`, { headers }),
+            ]);
+            if (!orgRes.ok) return;
+            const orgJson = await orgRes.json();
+            const orgReposJson = orgReposRes.ok ? await orgReposRes.json() : [];
+            const parsedOrgRepos: GitHubRepoSummary[] = Array.isArray(orgReposJson)
+              ? orgReposJson.map((r: any) => ({
+                  id: r.id,
+                  name: r.name,
+                  full_name: r.full_name,
+                  description: r.description,
+                  html_url: r.html_url,
+                  homepage: r.homepage || null,
+                  language: r.language,
+                  stargazers_count: r.stargazers_count ?? 0,
+                  forks_count: r.forks_count ?? 0,
+                  updated_at: r.updated_at,
+                  topics: Array.isArray(r.topics) ? r.topics : [],
+                  fork: Boolean(r.fork),
+                  ownerLogin: proj.orgLogin,
+                }))
+              : [];
+
+            const stars = parsedOrgRepos.reduce((acc, r) => acc + r.stargazers_count, 0);
+            const langCounts = new Map<string, number>();
+            parsedOrgRepos.forEach((r) => {
+              if (r.language) langCounts.set(r.language, (langCounts.get(r.language) ?? 0) + 1);
+            });
+            const topLang = Array.from(langCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+
+            nextOrgStats[proj.orgLogin] = {
+              orgLogin: proj.orgLogin,
+              publicRepos: orgJson.public_repos ?? parsedOrgRepos.length,
+              stars,
+              primaryLanguage: topLang ?? proj.fallbackStats.primaryLanguage,
+              bio: orgJson.bio || proj.description,
+              repos: parsedOrgRepos,
+            };
+          } catch {
+            // preserve fallback org stats
+          }
+        })
+      );
+
+      const now = Date.now();
+      setUser(mappedUser);
+      setUserRepos(mappedRepos);
+      setOrgStats(nextOrgStats);
+      setEvents(mappedEvents);
+      setSource('live');
+      setLastUpdated(new Date(now).toISOString());
+      lastFetchedMsRef.current = now;
+      setLoading(false);
+
+      try {
+        const cachePayload: CachedPayload = {
+          timestamp: now,
+          user: mappedUser,
+          userRepos: mappedRepos,
+          orgStats: nextOrgStats,
+          events: mappedEvents,
+        };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cachePayload));
+      } catch {
+        // ignore quota errors
+      }
+    } catch (err) {
+      // Fall back to auto-updated live-stats.json snapshot generated by GitHub Actions
+      try {
+        const base = import.meta.env.BASE_URL || '/';
+        const snapRes = await fetch(`${base}live-stats.json`);
+        if (snapRes.ok) {
+          const snap = await snapRes.json();
+          if (snap.user) setUser(snap.user);
+          if (Array.isArray(snap.userRepos)) setUserRepos(snap.userRepos);
+          if (snap.orgStats) setOrgStats(snap.orgStats);
+          if (Array.isArray(snap.events)) setEvents(snap.events);
+          if (snap.generatedAt) setLastUpdated(snap.generatedAt);
+        }
+      } catch {
+        // keep static defaults
+      }
+
+      const msg = err instanceof Error ? err.message : 'Unable to reach GitHub API';
+      if (msg === 'RATE_LIMIT') {
+        setRateLimited(true);
+        setError('GitHub public API rate limit reached. Showing auto-synced snapshot.');
+      } else {
+        setError('Live GitHub connection unavailable. Showing auto-synced snapshot.');
+      }
+      setSource('snapshot');
+      setLoading(false);
+    }
+  }, []);
 
   const refresh = useCallback(() => {
     try {
@@ -171,201 +368,36 @@ export function useGitHubData(): GitHubDataState {
     } catch {
       // ignore storage errors
     }
-    setRefreshTick((t) => t + 1);
-  }, []);
+    void fetchLive(true);
+  }, [fetchLive]);
 
   useEffect(() => {
-    let cancelled = false;
+    void fetchLive(false);
 
-    async function load() {
-      setLoading(true);
-      setError(null);
-      setRateLimited(false);
-
-      // Try localStorage cache first unless manually refreshed
-      if (refreshTick === 0) {
-        try {
-          const raw = localStorage.getItem(CACHE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw) as CachedPayload;
-            if (Date.now() - parsed.timestamp < CACHE_TTL_MS && parsed.user) {
-              if (!cancelled) {
-                setUser(parsed.user);
-                setUserRepos(parsed.userRepos);
-                setOrgStats(parsed.orgStats);
-                setEvents(parsed.events);
-                setSource('cached');
-                setLastUpdated(new Date(parsed.timestamp).toISOString());
-                setLoading(false);
-              }
-              return;
-            }
-          }
-        } catch {
-          // ignore corrupted cache
-        }
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void fetchLive(true);
       }
+    }, AUTO_POLL_INTERVAL_MS);
 
-      try {
-        const headers: HeadersInit = {
-          Accept: 'application/vnd.github+json',
-        };
-
-        const [userRes, reposRes, eventsRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${GITHUB_USERNAME}`, { headers }),
-          fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`, { headers }),
-          fetch(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=15`, { headers }),
-        ]);
-
-        if (userRes.status === 403 || userRes.status === 429) {
-          throw new Error('RATE_LIMIT');
-        }
-        if (!userRes.ok) {
-          throw new Error(`HTTP_${userRes.status}`);
-        }
-
-        const userData = await userRes.json();
-        const reposData = reposRes.ok ? await reposRes.json() : [];
-        const eventsData = eventsRes.ok ? await eventsRes.json() : [];
-
-        const mappedUser: GitHubUserProfile = {
-          login: userData.login,
-          name: userData.name,
-          bio: userData.bio,
-          blog: userData.blog,
-          location: userData.location,
-          company: userData.company,
-          public_repos: userData.public_repos ?? 0,
-          followers: userData.followers ?? 0,
-          following: userData.following ?? 0,
-          avatar_url: userData.avatar_url,
-          html_url: userData.html_url,
-          created_at: userData.created_at,
-        };
-
-        const mappedRepos: GitHubRepoSummary[] = Array.isArray(reposData)
-          ? reposData.map((r: any) => ({
-              id: r.id,
-              name: r.name,
-              full_name: r.full_name,
-              description: r.description,
-              html_url: r.html_url,
-              homepage: r.homepage || null,
-              language: r.language,
-              stargazers_count: r.stargazers_count ?? 0,
-              forks_count: r.forks_count ?? 0,
-              updated_at: r.updated_at,
-              topics: Array.isArray(r.topics) ? r.topics : [],
-              fork: Boolean(r.fork),
-              ownerLogin: r.owner?.login ?? GITHUB_USERNAME,
-            }))
-          : FALLBACK_USER_REPOS;
-
-        const mappedEvents: GitHubPublicEvent[] = Array.isArray(eventsData)
-          ? eventsData.slice(0, 8).map((ev: any) => ({
-              id: String(ev.id),
-              type: ev.type,
-              repoName: ev.repo?.name ?? 'github/repository',
-              createdAt: ev.created_at,
-              actionLabel: formatEventAction(ev.type),
-            }))
-          : [];
-
-        // Fetch organization summaries for the 4 universe projects
-        const nextOrgStats: Record<string, OrgLiveStats> = buildFallbackOrgStats();
-
-        await Promise.all(
-          UNIVERSE_PROJECTS.map(async (proj) => {
-            try {
-              const [orgRes, orgReposRes] = await Promise.all([
-                fetch(`https://api.github.com/users/${proj.orgLogin}`, { headers }),
-                fetch(`https://api.github.com/users/${proj.orgLogin}/repos?per_page=30&sort=updated`, { headers }),
-              ]);
-              if (!orgRes.ok) return;
-              const orgJson = await orgRes.json();
-              const orgReposJson = orgReposRes.ok ? await orgReposRes.json() : [];
-              const parsedOrgRepos: GitHubRepoSummary[] = Array.isArray(orgReposJson)
-                ? orgReposJson.map((r: any) => ({
-                    id: r.id,
-                    name: r.name,
-                    full_name: r.full_name,
-                    description: r.description,
-                    html_url: r.html_url,
-                    homepage: r.homepage || null,
-                    language: r.language,
-                    stargazers_count: r.stargazers_count ?? 0,
-                    forks_count: r.forks_count ?? 0,
-                    updated_at: r.updated_at,
-                    topics: Array.isArray(r.topics) ? r.topics : [],
-                    fork: Boolean(r.fork),
-                    ownerLogin: proj.orgLogin,
-                  }))
-                : [];
-
-              const stars = parsedOrgRepos.reduce((acc, r) => acc + r.stargazers_count, 0);
-              const langCounts = new Map<string, number>();
-              parsedOrgRepos.forEach((r) => {
-                if (r.language) langCounts.set(r.language, (langCounts.get(r.language) ?? 0) + 1);
-              });
-              const topLang = Array.from(langCounts.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-
-              nextOrgStats[proj.orgLogin] = {
-                orgLogin: proj.orgLogin,
-                publicRepos: orgJson.public_repos ?? parsedOrgRepos.length,
-                stars,
-                primaryLanguage: topLang ?? proj.fallbackStats.primaryLanguage,
-                bio: orgJson.bio || proj.description,
-                repos: parsedOrgRepos,
-              };
-            } catch {
-              // preserve fallback org stats
-            }
-          })
-        );
-
-        if (!cancelled) {
-          const now = Date.now();
-          setUser(mappedUser);
-          setUserRepos(mappedRepos);
-          setOrgStats(nextOrgStats);
-          setEvents(mappedEvents);
-          setSource('live');
-          setLastUpdated(new Date(now).toISOString());
-          setLoading(false);
-
-          try {
-            const cachePayload: CachedPayload = {
-              timestamp: now,
-              user: mappedUser,
-              userRepos: mappedRepos,
-              orgStats: nextOrgStats,
-              events: mappedEvents,
-            };
-            localStorage.setItem(CACHE_KEY, JSON.stringify(cachePayload));
-          } catch {
-            // ignore quota errors
-          }
-        }
-      } catch (err) {
-        if (!cancelled) {
-          const msg = err instanceof Error ? err.message : 'Unable to reach GitHub API';
-          if (msg === 'RATE_LIMIT') {
-            setRateLimited(true);
-            setError('GitHub public API rate limit reached. Showing verified repository snapshot.');
-          } else {
-            setError('Live GitHub connection unavailable. Showing verified repository snapshot.');
-          }
-          setSource('snapshot');
-          setLoading(false);
-        }
+    const onVisibilityOrFocus = () => {
+      if (
+        document.visibilityState === 'visible' &&
+        Date.now() - lastFetchedMsRef.current > MIN_FOCUS_REVALIDATE_MS
+      ) {
+        void fetchLive(true);
       }
-    }
-
-    load();
-    return () => {
-      cancelled = true;
     };
-  }, [refreshTick]);
+
+    window.addEventListener('focus', onVisibilityOrFocus);
+    document.addEventListener('visibilitychange', onVisibilityOrFocus);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', onVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', onVisibilityOrFocus);
+    };
+  }, [fetchLive]);
 
   const allKnownRepos: GitHubRepoSummary[] = [
     ...userRepos,

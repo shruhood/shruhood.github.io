@@ -112,6 +112,34 @@
 
 ## Transmission from GitHub
 
+<!-- AUTO-STATS:START -->
+<div align="center">
+
+| Followers | Following | Personal Repos | Ecosystem Repos | Total Public Stars |
+| :---: | :---: | :---: | :---: | :---: |
+| **9** | **20** | **7** | **53** | **7** |
+
+</div>
+
+**Latest Public Repositories**
+
+| Repository | Language | Stars | Updated |
+| :--- | :--- | :---: | :---: |
+| [`shruhood.github.io`](https://github.com/shruhood/shruhood.github.io) | TypeScript | 0 | 2026-11-29 |
+| [`shruhood`](https://github.com/shruhood/shruhood) | TypeScript | 0 | 2026-11-29 |
+| [`desktop-app-starter`](https://github.com/shruhood/desktop-app-starter) | — | 0 | 2026-11-21 |
+| [`Kathal-Fari`](https://github.com/shruhood/Kathal-Fari) | — | 0 | 2026-11-20 |
+
+**Recent Public Activity**
+
+- Pushed commits to [`Digital-India-Project/DIPINDIA`](https://github.com/Digital-India-Project/DIPINDIA) · `2026-11-27`
+- Starred repository [`shruhood/desktop-app-starter`](https://github.com/shruhood/desktop-app-starter) · `2026-11-21`
+- Forked repository [`hassancs91/desktop-app-starter`](https://github.com/hassancs91/desktop-app-starter) · `2026-11-21`
+- Created repository or branch in [`Digital-India-Project/karta-files`](https://github.com/Digital-India-Project/karta-files) · `2026-11-17`
+
+<sub>Auto-synced via GitHub Actions · Last updated `2026-11-29`</sub>
+<!-- AUTO-STATS:END -->
+
 <div align="center">
   <a href="https://github.com/shruhood">
     <img src="https://github-readme-stats.vercel.app/api?username=shruhood&show_icons=true&theme=tokyonight&bg_color=09090b&border_color=27272a&title_color=f4f4f5&icon_color=38bdf8&text_color=a1a1aa" alt="Shruhood GitHub Stats" height="170" />
