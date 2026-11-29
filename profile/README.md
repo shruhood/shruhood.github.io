@@ -117,7 +117,7 @@
 
 | Followers | Following | Personal Repos | Ecosystem Repos | Total Public Stars |
 | :---: | :---: | :---: | :---: | :---: |
-| **9** | **20** | **8** | **54** | **8** |
+| **10** | **21** | **8** | **20** | **7** |
 
 </div>
 
@@ -125,15 +125,15 @@
 
 | Repository | Language | Stars | Updated |
 | :--- | :--- | :---: | :---: |
-| [`clareos`](https://github.com/shruhood/clareos) | TypeScript | 1 | 2026-11-29 |
+| [`ClareOS`](https://github.com/shruhood/ClareOS) | — | 0 | 2026-11-29 |
+| [`MEGASUS`](https://github.com/shruhood/MEGASUS) | JavaScript | 1 | 2026-11-29 |
 | [`shruhood.github.io`](https://github.com/shruhood/shruhood.github.io) | TypeScript | 0 | 2026-11-29 |
 | [`shruhood`](https://github.com/shruhood/shruhood) | TypeScript | 0 | 2026-11-29 |
-| [`desktop-app-starter`](https://github.com/shruhood/desktop-app-starter) | — | 0 | 2026-11-21 |
 
 **Recent Public Activity**
 
-- Forked repository [`shruhood/clareos`](https://github.com/shruhood/clareos) · `2026-11-29`
-- Pushed commits to [`Digital-India-Project/DIPINDIA`](https://github.com/Digital-India-Project/DIPINDIA) · `2026-11-27`
+- Forked repository [`ClareOS/ClareOS`](https://github.com/ClareOS/ClareOS) · `2026-11-29`
+- Starred repository [`ClareOS/ClareOS`](https://github.com/ClareOS/ClareOS) · `2026-11-29`
 - Starred repository [`shruhood/desktop-app-starter`](https://github.com/shruhood/desktop-app-starter) · `2026-11-21`
 - Forked repository [`hassancs91/desktop-app-starter`](https://github.com/hassancs91/desktop-app-starter) · `2026-11-21`
 
