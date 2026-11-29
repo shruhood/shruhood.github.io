@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:44:38.828Z",
+  "generatedAt": "2026-11-29T14:51:37.487Z",
   "user": {
     "login": "shruhood",
     "name": " Suraj Singh",
@@ -7,7 +7,7 @@
     "blog": "",
     "location": "Silvasa, India",
     "company": "Sundial Technologies",
-    "public_repos": 7,
+    "public_repos": 8,
     "followers": 9,
     "following": 20,
     "avatar_url": "https://avatars.githubusercontent.com/u/164677462?v=4",
@@ -15,6 +15,21 @@
     "created_at": "2024-03-23T19:26:08Z"
   },
   "userRepos": [
+    {
+      "id": 1476231205,
+      "name": "clareos",
+      "full_name": "shruhood/clareos",
+      "description": "Independent developer infrastructure management console",
+      "html_url": "https://github.com/shruhood/clareos",
+      "homepage": null,
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "forks_count": 2,
+      "updated_at": "2026-11-29T14:36:06Z",
+      "topics": [],
+      "fork": false,
+      "ownerLogin": "shruhood"
+    },
     {
       "id": 1476224912,
       "name": "shruhood.github.io",
@@ -782,6 +797,13 @@
   },
   "events": [
     {
+      "id": "21617880262",
+      "type": "ForkEvent",
+      "repoName": "shruhood/clareos",
+      "createdAt": "2026-11-29T03:52:45Z",
+      "actionLabel": "Forked repository"
+    },
+    {
       "id": "28529260138",
       "type": "PushEvent",
       "repoName": "Digital-India-Project/DIPINDIA",
@@ -829,13 +851,6 @@
       "repoName": "sundial-lab/.github",
       "createdAt": "2026-11-04T10:23:51Z",
       "actionLabel": "Pushed commits to"
-    },
-    {
-      "id": "26145100024",
-      "type": "CreateEvent",
-      "repoName": "sundial-lab/.github",
-      "createdAt": "2026-11-04T10:21:33Z",
-      "actionLabel": "Created repository or branch in"
     }
   ]
 }
