@@ -52,10 +52,11 @@ export function AboutSection({ user }: AboutSectionProps) {
   const [portraitStyle, setPortraitStyle] = useState<'cyber' | 'mono'>('cyber');
   const [imgError, setImgError] = useState(false);
 
+  const base = import.meta.env.BASE_URL || '/';
   const portraitSrc =
     portraitStyle === 'cyber'
-      ? '/assets/aistudio/1671333606439_3c8efc61.jpg'
-      : '/assets/aistudio/1671335210155_5890daec.jpg';
+      ? `${base}assets/aistudio/1671333606439_3c8efc61.jpg`
+      : `${base}assets/aistudio/1671335210155_5890daec.jpg`;
 
   return (
     <section id="about" className="relative z-10 py-24 sm:py-32">

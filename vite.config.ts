@@ -4,12 +4,18 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function resolveBasePath(): string {
+  const raw = process.env.VITE_BASE_PATH?.trim();
+  if (!raw || raw === '/') return '/';
+  const withLeading = raw.startsWith('/') ? raw : `/${raw}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 export default defineConfig(() => {
   return {
-    // Configured for root domain GitHub Pages deployment (https://shruhood.github.io/).
-    // If deploying to a project subpath (e.g. https://shruhood.github.io/my-repo/),
-    // change base to '/my-repo/'.
-    base: '/',
+    // Automatically supports both root site (https://shruhood.github.io/) and
+    // subpath repos via VITE_BASE_PATH set in .github/workflows/deploy.yml.
+    base: resolveBasePath(),
     plugins: [
       react(),
       tailwindcss(),
