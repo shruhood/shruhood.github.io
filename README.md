@@ -117,7 +117,7 @@
 
 | Followers | Following | Personal Repos | Ecosystem Repos | Total Public Stars |
 | :---: | :---: | :---: | :---: | :---: |
-| **10** | **21** | **8** | **20** | **7** |
+| **10** | **21** | **8** | **20** | **8** |
 
 </div>
 
@@ -125,19 +125,19 @@
 
 | Repository | Language | Stars | Updated |
 | :--- | :--- | :---: | :---: |
-| [`ClareOS`](https://github.com/shruhood/ClareOS) | — | 0 | 2026-11-29 |
+| [`ClareOS`](https://github.com/shruhood/ClareOS) | — | 1 | 2026-11-30 |
 | [`MEGASUS`](https://github.com/shruhood/MEGASUS) | JavaScript | 1 | 2026-11-29 |
 | [`shruhood.github.io`](https://github.com/shruhood/shruhood.github.io) | TypeScript | 0 | 2026-11-29 |
 | [`shruhood`](https://github.com/shruhood/shruhood) | TypeScript | 0 | 2026-11-29 |
 
 **Recent Public Activity**
 
-- Activity in [`ClareOS/auth`](https://github.com/ClareOS/auth) · `2026-11-30`
-- Updated pull request in [`ClareOS/auth`](https://github.com/ClareOS/auth) · `2026-11-30`
-- Activity in [`ClareOS/auth`](https://github.com/ClareOS/auth) · `2026-11-30`
-- Updated pull request in [`ClareOS/ClareOS`](https://github.com/ClareOS/ClareOS) · `2026-11-30`
+- Created repository or branch in [`shruhood/shruhood.github.io`](https://github.com/shruhood/shruhood.github.io) · `2026-11-29`
+- Starred repository [`shruhood/ClareOS`](https://github.com/shruhood/ClareOS) · `2026-11-30`
+- Starred repository [`ClareOS/ClareOS`](https://github.com/ClareOS/ClareOS) · `2026-11-30`
+- Forked repository [`ClareOS/ClareOS`](https://github.com/ClareOS/ClareOS) · `2026-11-30`
 
-<sub>Auto-synced via GitHub Actions · Last updated `2026-11-30`</sub>
+<sub>Auto-synced via GitHub Actions · Last updated `2026-12-01`</sub>
 <!-- AUTO-STATS:END -->
 
 <div align="center">
