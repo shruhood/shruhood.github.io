@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T09:55:47.865Z",
+  "generatedAt": "2026-12-03T14:17:33.970Z",
   "user": {
     "login": "shruhood",
     "name": " Suraj Singh",
@@ -8,7 +8,7 @@
     "location": "Silvasa, India",
     "company": "Sundial Technologies",
     "public_repos": 8,
-    "followers": 10,
+    "followers": 11,
     "following": 21,
     "avatar_url": "https://avatars.githubusercontent.com/u/164677462?v=4",
     "html_url": "https://github.com/shruhood",
@@ -362,60 +362,60 @@
   },
   "events": [
     {
-      "id": "21969194779",
-      "type": "PublicEvent",
-      "repoName": "ClareOS/ClareOS",
-      "createdAt": "2026-12-02T06:18:17Z",
-      "actionLabel": "Activity in"
-    },
-    {
-      "id": "28807153364",
-      "type": "CreateEvent",
-      "repoName": "shruhood/shruhood.github.io",
-      "createdAt": "2026-11-29T03:36:14Z",
-      "actionLabel": "Created repository or branch in"
-    },
-    {
-      "id": "21798968288",
-      "type": "WatchEvent",
-      "repoName": "shruhood/ClareOS",
-      "createdAt": "2026-11-30T23:47:42Z",
-      "actionLabel": "Starred repository"
-    },
-    {
-      "id": "28704111951",
-      "type": "CreateEvent",
-      "repoName": "ClareOS/.github",
-      "createdAt": "2026-11-29T17:21:36Z",
-      "actionLabel": "Created repository or branch in"
-    },
-    {
-      "id": "28687887890",
-      "type": "CreateEvent",
-      "repoName": "shruhood/shruhood",
-      "createdAt": "2026-11-29T03:27:41Z",
-      "actionLabel": "Created repository or branch in"
-    },
-    {
-      "id": "20878305598",
-      "type": "WatchEvent",
-      "repoName": "shruhood/desktop-app-starter",
-      "createdAt": "2026-11-21T19:57:20Z",
-      "actionLabel": "Starred repository"
-    },
-    {
-      "id": "20878291393",
-      "type": "ForkEvent",
-      "repoName": "hassancs91/desktop-app-starter",
-      "createdAt": "2026-11-21T19:57:01Z",
-      "actionLabel": "Forked repository"
-    },
-    {
-      "id": "26212063707",
+      "id": "28970796143",
       "type": "PushEvent",
-      "repoName": "wendoro/.github",
-      "createdAt": "2026-11-04T14:09:23Z",
+      "repoName": "ClareOS/ClareOS",
+      "createdAt": "2026-12-02T18:34:57Z",
       "actionLabel": "Pushed commits to"
+    },
+    {
+      "id": "28969460734",
+      "type": "PushEvent",
+      "repoName": "ClareOS/ClareOS",
+      "createdAt": "2026-12-02T18:42:37Z",
+      "actionLabel": "Pushed commits to"
+    },
+    {
+      "id": "28968205325",
+      "type": "PushEvent",
+      "repoName": "ClareOS/ClareOS",
+      "createdAt": "2026-12-02T18:34:00Z",
+      "actionLabel": "Pushed commits to"
+    },
+    {
+      "id": "28968160059",
+      "type": "PushEvent",
+      "repoName": "ClareOS/ClareOS",
+      "createdAt": "2026-12-02T18:33:42Z",
+      "actionLabel": "Pushed commits to"
+    },
+    {
+      "id": "28968122073",
+      "type": "PushEvent",
+      "repoName": "ClareOS/ClareOS",
+      "createdAt": "2026-12-02T18:33:28Z",
+      "actionLabel": "Pushed commits to"
+    },
+    {
+      "id": "28967818800",
+      "type": "PushEvent",
+      "repoName": "ClareOS/ClareOS",
+      "createdAt": "2026-12-02T18:31:21Z",
+      "actionLabel": "Pushed commits to"
+    },
+    {
+      "id": "22062684309",
+      "type": "PullRequestEvent",
+      "repoName": "ClareOS/ClareOS",
+      "createdAt": "2026-12-02T23:05:56Z",
+      "actionLabel": "Updated pull request in"
+    },
+    {
+      "id": "22060930138",
+      "type": "PullRequestEvent",
+      "repoName": "ClareOS/ClareOS",
+      "createdAt": "2026-12-02T22:47:28Z",
+      "actionLabel": "Updated pull request in"
     }
   ]
 }
